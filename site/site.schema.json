@@ -1,0 +1,46 @@
+{
+  "schema_version": 1,
+  "theme": {
+    "primary": "#c9a86a",
+    "accent": "#e0c387",
+    "surface": "#0b0a09",
+    "text": "#f4efe6"
+  },
+  "meta": {
+    "title": "Royal Investiture — Interactive 3D Diorama",
+    "description": "Personal 3D showcase for Ahmed: an interactive full-scale palace investiture diorama with orbit controls, camera presets, shading modes, and GLB export."
+  },
+  "hero": {
+    "headline": "Royal Investiture",
+    "subheadline": "Personal Showcase · Ahmed",
+    "cta_label": "Download .GLB",
+    "cta_href": "#btn-download-glb",
+    "image": "./assets/reference-photo.jpg"
+  },
+  "sections": [
+    {
+      "id": "overview",
+      "type": "showcase",
+      "heading": "Scene Overview",
+      "items": [
+        {
+          "id": "reference-photo",
+          "name": "Reference Photograph",
+          "price": "",
+          "description": "Original investiture moment captured in the palace state room. Orbit the 3D scene to inspect every angle.",
+          "image": "./assets/reference-photo.jpg"
+        },
+        {
+          "id": "the-moment",
+          "name": "The Moment",
+          "price": "",
+          "description": "In a cream-and-gold palace chamber lit by crystal chandeliers, a uniformed sovereign pins a royal insignia onto the lapel of a bearded recipient in a tailored blue three-piece suit, with a seated orchestra and guests beyond.",
+          "image": ""
+        }
+      ]
+    }
+  ],
+  "footer": {
+    "note": "Personal 3D showcase for Ahmed."
+  }
+}

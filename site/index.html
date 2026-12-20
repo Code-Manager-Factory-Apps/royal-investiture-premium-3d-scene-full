@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Royal Investiture — Interactive 3D Diorama</title>
+  <meta name="description" content="Personal 3D showcase for Ahmed: an interactive full-scale palace investiture diorama with orbit controls, camera presets, shading modes, and GLB export." />
+  <link rel="stylesheet" href="./style.css" />
+  <script type="importmap">
+  {
+    "imports": {
+      "three": "./vendor/three/build/three.module.js",
+      "three/addons/": "./vendor/three/examples/jsm/"
+    }
+  }
+  </script>
+</head>
+<body>
+  <canvas id="scene-canvas" aria-label="Interactive 3D Royal Investiture Scene"></canvas>
+
+  <div id="preloader" role="status" aria-live="polite">
+    <div class="preloader-inner">
+      <div class="preloader-crest" aria-hidden="true"></div>
+      <p class="preloader-title">Royal Investiture</p>
+      <div class="preloader-track">
+        <div id="preloader-bar"></div>
+      </div>
+      <p id="preloader-text">Preparing palace chamber…</p>
+    </div>
+  </div>
+
+  <div id="ui-overlay">
+    <header class="top-bar">
+      <div class="brand-block">
+        <span class="brand-eyebrow">Personal Showcase · Ahmed</span>
+        <h1 class="brand-title">Royal Investiture</h1>
+      </div>
+
+      <div class="top-actions" role="toolbar" aria-label="Viewer Actions">
+        <button id="btn-autorotate" class="action-btn" type="button" aria-pressed="false" title="Toggle Auto-Rotate (Space)">
+          <span class="btn-dot" aria-hidden="true"></span>
+          <span>Auto-Rotate</span>
+        </button>
+        <button id="btn-download-glb" class="action-btn action-btn--gold" type="button" title="Download 3D Model (.glb)">
+          <span>Download .GLB</span>
+        </button>
+        <button id="btn-info-toggle" class="action-btn" type="button" aria-expanded="true" aria-controls="info-drawer" title="Toggle Info Cards">
+          <span>Info</span>
+        </button>
+        <button id="btn-toggle-ui" class="action-btn action-btn--icon" type="button" aria-pressed="false" title="Hide or Show Interface (H)">
+          <span class="ui-toggle-label">Hide UI</span>
+        </button>
+      </div>
+    </header>
+
+    <aside id="info-drawer" aria-label="Scene Details and Reference">
+      <section id="card-reference" class="info-card">
+        <div class="card-header">
+          <h2 class="card-heading">Reference Photograph</h2>
+          <button id="btn-ref-zoom" class="card-link-btn" type="button" aria-label="Enlarge reference photograph">Enlarge</button>
+        </div>
+        <div class="ref-photo-row">
+          <div class="ref-photo-frame">
+            <img id="ref-photo-img" src="./assets/reference-photo.jpg" alt="Reference photograph of the royal investiture ceremony" />
+          </div>
+          <p class="ref-photo-note">Original investiture moment captured in the palace state room. Orbit the 3D scene to inspect every angle.</p>
+        </div>
+      </section>
+
+      <section id="card-caption" class="info-card">
+        <h2 class="card-heading">The Moment</h2>
+        <p class="card-body">In a cream-and-gold palace chamber lit by crystal chandeliers, a uniformed sovereign pins a royal insignia onto the lapel of a bearded recipient in a tailored blue three-piece suit, with a seated orchestra and guests beyond.</p>
+      </section>
+
+      <section id="card-controls" class="info-card">
+        <h2 class="card-heading">Controls</h2>
+        <ul class="controls-list">
+          <li><span>Orbit</span><span>Drag / 1-finger</span></li>
+          <li><span>Zoom</span><span>Scroll / Pinch</span></li>
+          <li><span>Pan</span><span>Right-drag / 2-finger</span></li>
+          <li><span>Presets</span><span>Keys 1 – 6</span></li>
+          <li><span>Auto-Rotate / UI</span><span>Space / H</span></li>
+        </ul>
+      </section>
+    </aside>
+
+    <nav class="bottom-dock" aria-label="Camera Presets and Shading Modes">
+      <div class="dock-group" role="group" aria-label="Camera Presets">
+        <button class="dock-pill is-active" type="button" data-preset="photo"><span class="pill-key">1</span>Photo Angle</button>
+        <button class="dock-pill" type="button" data-preset="threeQuarter"><span class="pill-key">2</span>3/4 View</button>
+        <button class="dock-pill" type="button" data-preset="side"><span class="pill-key">3</span>Side View</button>
+        <button class="dock-pill" type="button" data-preset="rear"><span class="pill-key">4</span>Rear View</button>
+        <button class="dock-pill" type="button" data-preset="closeUp"><span class="pill-key">5</span>Close-Up</button>
+        <button class="dock-pill" type="button" data-preset="topDown"><span class="pill-key">6</span>Top-Down</button>
+      </div>
+
+      <div class="dock-divider" aria-hidden="true"></div>
+
+      <div class="dock-group" role="group" aria-label="Shading Modes">
+        <button class="dock-pill is-active" type="button" data-shading="color">Colour</button>
+        <button class="dock-pill" type="button" data-shading="clay">Clay</button>
+        <button class="dock-pill" type="button" data-shading="wireframe">Wireframe</button>
+      </div>
+    </nav>
+  </div>
+
+  <div id="status-toast" role="status" aria-live="polite"></div>
+
+  <div id="ref-lightbox" role="dialog" aria-modal="true" aria-label="Reference Photograph Enlarged">
+    <div class="lightbox-backdrop"></div>
+    <div class="lightbox-content">
+      <button id="btn-lightbox-close" class="lightbox-close" type="button" aria-label="Close reference photograph">&times;</button>
+      <div class="lightbox-frame">
+        <img class="lightbox-img" src="./assets/reference-photo.jpg" alt="Enlarged reference photograph of the royal investiture" />
+      </div>
+      <p class="lightbox-caption">Reference Photograph — Royal Investiture Ceremony</p>
+    </div>
+  </div>
+
+  <script type="module" src="./js/main.js"></script>
+</body>
+</html>
